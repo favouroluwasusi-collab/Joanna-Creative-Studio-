@@ -217,3 +217,35 @@ VIEWS.photo = () => `<h1>Photo Editing Studio</h1>
 bindPhoto = () => {};
 document.querySelector('#nav a[href="#/photo"]').append(' (Soon)');
 route();
+/* ---------- Format AI results (bold, lists, tables) ---------- */
+function md(src) {
+  const inline = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/(^|[^*])\*(?!\s)(.+?)\*(?!\*)/g, '$1<em>$2</em>');
+  let out = '', list = '', tbl = [];
+  const close = () => { if (list) { out += `</${list}>`; list = ''; } };
+  const flush = () => {
+    if (!tbl.length) return;
+    const rows = tbl.filter(r => !/^\s*\|?[\s:|-]+\|?\s*$/.test(r)).map(r => r.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim()));
+    out += '<div class="tw"><table>' + rows.map((r, i) => `<tr>${r.map(c => `<${i ? 'td' : 'th'}>${inline(c)}</${i ? 'td' : 'th'}>`).join('')}</tr>`).join('') + '</table></div>';
+    tbl = [];
+  };
+  for (const raw of String(src).split('\n')) {
+    const l = raw.trim(); let m;
+    if (l.startsWith('|')) { close(); tbl.push(l); continue; }
+    flush();
+    if (!l) close();
+    else if (/^[-*_]{3,}$/.test(l)) { close(); out += '<hr>'; }
+    else if ((m = /^#{1,6}\s+(.*)$/.exec(l))) { close(); out += `<h3>${inline(m[1])}</h3>`; }
+    else if ((m = /^[-*\u2022]\s+(.*)$/.exec(l))) { if (list !== 'ul') { close(); out += '<ul>'; list = 'ul'; } out += `<li>${inline(m[1])}</li>`; }
+    else if ((m = /^\d+[.)]\s+(.*)$/.exec(l))) { if (list !== 'ol') { close(); out += '<ol>'; list = 'ol'; } out += `<li>${inline(m[1])}</li>`; }
+    else { close(); out += `<p>${inline(l)}</p>`; }
+  }
+  close(); flush();
+  return out;
+}
+// Converts every result box (new results and History) once it appears
+new MutationObserver(() => {
+  document.querySelectorAll('.out:not([data-md])').forEach(el => {
+    if (!el.textContent.trim()) return;
+    el.dataset.md = 1; el.innerHTML = md(el.textContent);
+  });
+}).observe(document.getElementById('view'), { childList: true, subtree: true });
