@@ -1,5 +1,5 @@
 // Secure image-editing proxy using OpenAI's image edit API (gpt-image-1).
-// Needs OPENAI_API_KEY in Vercel env vars. Images are processed in memory and never stored.
+// TEMPORARY: shows OpenAI's real error so we can find the problem.
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
   if (!process.env.OPENAI_API_KEY)
@@ -26,8 +26,11 @@ module.exports = async (req, res) => {
 
     const r = await fetch('https://api.openai.com/v1/images/edits', {
       method: 'POST', headers: { Authorization: `Bearer ${process.env.OPENAI_API_KEY}` }, body: form
-    });if (!r.ok) console.error('OpenAI error', r.status, await r.text());
-    if (!r.ok) return res.status(502).json({ error: 'The edit could not be completed. Try a different instruction or photo.' });
+    });
+    if (!r.ok) {
+      const t = await r.text();
+      return res.status(502).json({ error: 'OpenAI ' + r.status + ': ' + t.slice(0, 200) });
+    }
     const data = await r.json();
     const b64 = data?.data?.[0]?.b64_json;
     if (!b64) return res.status(502).json({ error: 'No edited image returned. Please try again.' });
