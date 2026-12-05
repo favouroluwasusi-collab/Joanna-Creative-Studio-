@@ -206,3 +206,14 @@ $('#search').oninput = e => {
 $('#hits').onclick = () => { $('#hits').style.display = 'none'; $('#search').value = ''; };
 $('#menuBtn').onclick = () => document.body.classList.toggle('open');
 $('#scrim').onclick = () => document.body.classList.remove('open');
+/* ---------- Photo editing: coming soon ---------- */
+const _homeView = VIEWS.home;
+VIEWS.home = () => _homeView()
+  .replace('Edit a photo', 'Edit a photo (Coming soon)')
+  .replace('Upload and edit your own pictures', 'Coming soon');
+VIEWS.photo = () => `<h1>Photo Editing Studio</h1>
+  <p class="lead">AI photo editing is coming soon. You'll be able to upload your pictures, remove backgrounds, change outfits and more.</p>
+  <div class="panel"><button class="btn" disabled><i class="fa-solid fa-hourglass-half"></i>Coming soon</button></div>`;
+bindPhoto = () => {};
+document.querySelector('#nav a[href="#/photo"]').append(' (Soon)');
+route();
