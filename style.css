@@ -84,3 +84,13 @@ body.open #scrim{display:block;position:fixed;inset:0;background:rgba(15,27,61,.
 .side{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation-duration:.01ms!important}}
+.out{white-space:normal;line-height:1.7;overflow-wrap:anywhere}
+.out p{margin:0 0 10px}
+.out h3{margin:14px 0 6px;font-size:1.05rem}
+.out ul,.out ol{margin:0 0 10px;padding-left:22px}
+.out li{margin:3px 0}
+.out hr{border:0;border-top:1px solid var(--line);margin:12px 0}
+.out .tw{overflow-x:auto;margin:10px 0}
+.out table{border-collapse:collapse;min-width:100%;font-size:.9rem}
+.out th,.out td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+.out th{background:var(--blue-l);color:var(--blue)}
