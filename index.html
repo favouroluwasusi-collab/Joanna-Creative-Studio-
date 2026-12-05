@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joanna Creative Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside id="sidebar">
+  <a class="logo" href="#/"><span class="mark"><i class="fa-solid fa-wand-magic-sparkles"></i></span><b>Joanna<br>Creative Studio</b></a>
+  <nav id="nav"></nav>
+</aside>
+<div id="scrim"></div>
+<div id="main">
+  <header>
+    <button id="menuBtn" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+    <div class="search"><i class="fa-solid fa-magnifying-glass"></i>
+      <input id="search" type="search" placeholder="Search any creative tool" autocomplete="off">
+      <div id="hits"></div></div>
+  </header>
+  <main id="view"></main>
+</div>
+<div id="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
